@@ -1,0 +1,9 @@
+#!/bin/sh
+
+enclose() {
+    mkdir -p dist
+    rm "dist/$1.ankiaddon"
+    (cd "$1" && zip -r "../dist/$1.ankiaddon" . --exclude "__pycache__/*" --exclude "meta.json")
+}
+
+enclose qoverview
